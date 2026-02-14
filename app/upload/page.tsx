@@ -27,7 +27,7 @@ export default function UploadPage() {
       const years = cities
         .filter((c) => c.city_name === selectedCity)
         .map((c) => c.year)
-      const uniqueYears = [...new Set(years)]
+      const uniqueYears = Array.from(new Set(years))
       setAvailableYears(uniqueYears)
       if (uniqueYears.length > 0) {
         setSelectedYear(uniqueYears[0])
@@ -40,7 +40,7 @@ export default function UploadPage() {
     if (data) {
       setCities(data)
       // 获取唯一城市名
-      const uniqueCities = [...new Set(data.map((c: City) => c.city_name))]
+      const uniqueCities = Array.from(new Set(data.map((c: City) => c.city_name)))
       if (uniqueCities.length > 0) {
         setSelectedCity(uniqueCities[0])
       }
@@ -208,7 +208,7 @@ export default function UploadPage() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
               >
                 <option value="">请选择城市</option>
-                {[...new Set(cities.map((c) => c.city_name))].map((city) => (
+                {Array.from(new Set(cities.map((c) => c.city_name))).map((city) => (
                   <option key={city} value={city}>
                     {city}
                   </option>
